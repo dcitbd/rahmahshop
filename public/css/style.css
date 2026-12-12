@@ -232,7 +232,7 @@ h1, h2, h3, .font-display {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #76551F;
+  color: var(--gold-dark);
   font-weight: 600;
 }
 
@@ -279,7 +279,7 @@ h1, h2, h3, .font-display {
 
 .btn-gold {
   background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #1A2421;
+  color: #fff;
   border: none;
   border-radius: 12px;
   padding: 11px 22px;
@@ -290,7 +290,7 @@ h1, h2, h3, .font-display {
 
 .btn-gold:hover {
   background: linear-gradient(135deg, #d4af67, var(--gold));
-  color: #1A2421;
+  color: #fff;
   transform: translateY(-2px);
 }
 
@@ -339,7 +339,7 @@ h1, h2, h3, .font-display {
   padding: 0 5px;
   border-radius: 999px;
   background: var(--gold);
-  color: #1A2421;
+  color: #fff;
   font-size: 0.72rem;
   font-weight: 700;
   display: flex;
@@ -517,7 +517,7 @@ h1, h2, h3, .font-display {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: #76551F;
+  color: var(--gold-dark);
   margin-bottom: 8px;
 }
 
@@ -676,7 +676,7 @@ h1, h2, h3, .font-display {
 
 .p-badge-gold {
   background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #1A2421;
+  color: #fff;
 }
 
 .p-badge-emerald {
@@ -756,7 +756,7 @@ h1, h2, h3, .font-display {
 .product-cat-label {
   font-size: 0.76rem;
   font-weight: 600;
-  color: #76551F;
+  color: var(--gold-dark);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -810,7 +810,7 @@ h1, h2, h3, .font-display {
 
 .price-old {
   font-size: 0.9rem;
-  color: #65736E;
+  color: #93A09C;
   text-decoration: line-through;
 }
 
@@ -977,7 +977,7 @@ h1, h2, h3, .font-display {
   height: 42px;
   border-radius: 50%;
   background: #EFF4F2;
-  color: #52635D;
+  color: #8BA09A;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -995,7 +995,7 @@ h1, h2, h3, .font-display {
 
 .track-step.current .track-step-circle {
   background: var(--gold);
-  color: #1A2421;
+  color: #fff;
   border-color: var(--gold-dark);
   box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.25);
   animation: pulseRing 2s infinite;
@@ -1130,3 +1130,171 @@ h1, h2, h3, .font-display {
   .track-step-circle { width: 34px; height: 34px; font-size: 0.82rem; }
   .track-stepper::before { top: 17px; }
 }
+/* ======================================================================
+   HOMEPAGE COLOR & SECTION CONTRAST REPAIR
+   Added after the original stylesheet. Presentation-only overrides.
+   ====================================================================== */
+
+:root {
+  --ink: #17231F;
+  --muted: #52635D;
+  --primary-dark: #07332B;
+  --gold-text: #76551F;
+  --section-white: #FFFFFF;
+  --section-warm: #F3EFE6;
+  --section-soft-green: #E9F3F0;
+}
+
+/* Ensure ordinary page copy is readable instead of inheriting a pale color. */
+body {
+  color: var(--ink);
+  background-color: var(--ivory);
+}
+
+p,
+li,
+label,
+.form-label,
+small,
+figcaption {
+  color: inherit;
+}
+
+/* Bootstrap's .text-muted is !important, so override it explicitly. */
+.text-muted,
+.text-secondary,
+.text-body-secondary {
+  color: var(--muted) !important;
+}
+
+/* Distinguish the main homepage sections instead of leaving all on body ivory. */
+#collection {
+  background: var(--section-white);
+  color: var(--ink);
+}
+
+#why-us {
+  background: var(--section-soft-green);
+  color: var(--ink);
+}
+
+#collection .section-heading,
+#why-us .section-heading,
+#collection h1,
+#collection h2,
+#collection h3,
+#collection h4,
+#collection h5,
+#why-us h1,
+#why-us h2,
+#why-us h3,
+#why-us h4,
+#why-us h5 {
+  color: var(--primary-dark);
+}
+
+#collection .section-eyebrow,
+#why-us .section-eyebrow,
+.product-cat-label {
+  color: var(--gold-text);
+}
+
+#collection .section-divider,
+#why-us .section-divider {
+  opacity: 1;
+}
+
+/* Cards and filter area should remain visually separate from their section. */
+.shop-filter-bar,
+.product-card,
+.feature-card {
+  background-color: #FFFFFF;
+  color: var(--ink);
+}
+
+.feature-card h5,
+.product-title {
+  color: var(--primary-dark);
+}
+
+.feature-card p,
+#collection > .container > .text-center > p,
+.product-card .text-muted {
+  color: var(--muted) !important;
+}
+
+.price-old {
+  color: #65736E;
+}
+
+/* Hero floating chip has a pale surface; its secondary line must be dark. */
+.hero-floating-chip,
+.hero-floating-chip .text-muted {
+  color: var(--ink) !important;
+}
+
+/* Gold surfaces require dark foreground text for readable contrast. */
+.btn-gold,
+.btn-gold:hover,
+.cart-badge,
+.p-badge-gold,
+.track-step.current .track-step-circle {
+  color: #17231F !important;
+}
+
+/* Tracking card is a white surface, so its labels and steps use dark text. */
+.tracking-card,
+.tracking-card p,
+.tracking-card label,
+.tracking-card .text-muted,
+.track-step-label {
+  color: var(--ink) !important;
+}
+
+.track-step.completed .track-step-label,
+.track-step.current .track-step-label {
+  color: var(--primary-dark) !important;
+}
+
+/* Form placeholders and controls remain legible on white/light surfaces. */
+.form-control,
+.form-select,
+.input-group-text {
+  color: var(--ink);
+}
+
+.form-control::placeholder {
+  color: #687771;
+  opacity: 1;
+}
+
+/* Keep the dark announcement/tracking/footer areas intentionally light-on-dark. */
+.announcement-bar,
+.announcement-bar span,
+.tracking-section,
+.tracking-section .section-heading,
+.rahmah-footer,
+.rahmah-footer p,
+.rahmah-footer li,
+.rahmah-footer small {
+  color: #FAF8F3;
+}
+
+.rahmah-footer a {
+  color: #F3EFE6;
+}
+
+/* Keep Bootstrap's explicit white text in dark banners and modal headers white. */
+.text-white,
+.btn-emerald,
+.btn-emerald:hover {
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 767.98px) {
+  #collection,
+  #why-us {
+    background-attachment: scroll;
+  }
+}
+
