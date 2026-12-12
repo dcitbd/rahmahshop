@@ -416,3 +416,43 @@ body {
   .admin-nav-btn { width: auto; padding: 8px 14px; margin-bottom: 0; font-size: 0.88rem; }
   .admin-main { padding: 16px; }
 }
+
+
+/* ==========================================================================
+   Accessibility: high-contrast text on light and gold surfaces
+   ========================================================================== */
+:root {
+  --gold-text: #76551F;
+  --info-text: #075B70;
+  --warning-text: #76551F;
+}
+
+/* Active navigation uses a gold background: dark text is more readable. */
+.admin-nav-btn.active,
+.admin-nav-btn.active:hover {
+  color: #17211E;
+}
+
+/* Gold accents used as text on white/ivory panels. */
+.dc-label,
+.text-warning {
+  color: var(--warning-text) !important;
+}
+.text-info {
+  color: var(--info-text) !important;
+}
+.text-muted {
+  color: #586761 !important;
+}
+
+/* Ensure controls remain readable on the admin's light surfaces. */
+.form-control,
+.form-select,
+.form-control:focus,
+.form-select:focus {
+  color: var(--ink);
+}
+.form-control::placeholder {
+  color: #687771;
+  opacity: 1;
+}
