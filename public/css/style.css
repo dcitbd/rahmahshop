@@ -9,7 +9,7 @@
   --primary-light: #146E5E;
   --primary-soft: #E9F3F0;
   --gold: #C5A059;
-  --gold-dark: #A6823E;
+  --gold-dark: #856224;
   --gold-light: #F3E6C8;
   --ivory: #FAF8F3;
   --ivory-alt: #F3EFE6;
@@ -1129,4 +1129,203 @@ h1, h2, h3, .font-display {
   .track-step-label { font-size: 0.7rem; }
   .track-step-circle { width: 34px; height: 34px; font-size: 0.82rem; }
   .track-stepper::before { top: 17px; }
+}
+
+
+/* ========================================================================
+   Contrast and readability corrections
+   Keep the existing Rahmah palette while ensuring text and surfaces differ.
+   ======================================================================== */
+
+/* Light pages always use dark readable text. */
+body,
+.section-pad:not(.tracking-section),
+.feature-card,
+.product-card,
+.shop-filter-bar,
+.tracking-card,
+.modal-content {
+  color: var(--ink);
+}
+
+/* The tracking section is a dark surface; all section heading text must be light. */
+.tracking-section {
+  color: #FFFFFF;
+  background: linear-gradient(155deg, var(--primary-dark) 0%, var(--primary) 100%);
+}
+
+.tracking-section .section-heading,
+.tracking-section h1,
+.tracking-section h2,
+.tracking-section h3 {
+  color: #FFFFFF !important;
+}
+
+.tracking-section .section-eyebrow {
+  color: var(--gold-light) !important;
+}
+
+.tracking-section > .container > .row p,
+.tracking-section .container > p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* The tracking form is a white card on the dark section. */
+.tracking-section .tracking-card {
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+.tracking-card h1,
+.tracking-card h2,
+.tracking-card h3,
+.tracking-card h4,
+.tracking-card h5,
+.tracking-card h6,
+.tracking-card label,
+.tracking-card .form-label,
+.tracking-card #trackResultContainer {
+  color: var(--ink);
+}
+
+/* Main hero: dark text on a light background and white text on the image caption. */
+.hero-section {
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 12% 20%, rgba(197, 160, 89, 0.16), transparent 40%),
+    radial-gradient(circle at 88% 75%, rgba(11, 79, 67, 0.12), transparent 45%),
+    linear-gradient(160deg, #FAF8F3 0%, #F1EDE2 100%);
+}
+
+.hero-title,
+.hero-section .hero-title {
+  color: var(--primary-dark);
+}
+
+.hero-subtitle,
+.hero-trust-item {
+  color: var(--ink);
+}
+
+.hero-slide-caption {
+  background: rgba(7, 51, 43, 0.94);
+  color: #FFFFFF;
+}
+
+.hero-slide-caption #heroSlideTitle {
+  color: #FFFFFF;
+}
+
+.hero-slide-caption #heroSlidePrice {
+  color: var(--gold-light) !important;
+}
+
+/* Product cards stay white with dark copy, including content injected by JS. */
+.product-card {
+  background: #FFFFFF;
+}
+
+.product-body,
+.product-title,
+.product-body h1,
+.product-body h2,
+.product-body h3,
+.product-body h4,
+.product-body h5,
+.product-body p,
+.product-body .small {
+  color: var(--ink);
+}
+
+.product-cat-label,
+.section-eyebrow {
+  color: var(--gold-dark);
+}
+
+.price-current {
+  color: var(--primary);
+}
+
+/* Feature cards: explicit foreground on the white card surface. */
+.feature-card {
+  background: #FFFFFF;
+}
+
+.feature-card h1,
+.feature-card h2,
+.feature-card h3,
+.feature-card h4,
+.feature-card h5,
+.feature-card h6 {
+  color: var(--primary-dark);
+}
+
+.feature-card p {
+  color: var(--muted);
+}
+
+/* Footer remains a dark surface with light text and links. */
+.rahmah-footer {
+  background: #062822;
+  color: rgba(250, 248, 243, 0.92);
+}
+
+.rahmah-footer h1,
+.rahmah-footer h2,
+.rahmah-footer h3,
+.rahmah-footer h4,
+.rahmah-footer h5,
+.rahmah-footer h6,
+.rahmah-footer .dyn-address,
+.rahmah-footer .dyn-phone {
+  color: #FAF8F3;
+}
+
+.rahmah-footer a {
+  color: rgba(250, 248, 243, 0.9);
+}
+
+/* Improve contrast on gold controls and badges without changing their surfaces. */
+.btn-gold,
+.btn-gold:hover,
+.p-badge-gold {
+  color: #1A2421;
+}
+
+/* Inputs always use a light field with a dark value and legible placeholder. */
+.form-control,
+.form-select,
+.input-group-text {
+  color: var(--ink);
+}
+
+.form-control,
+.form-select {
+  background-color: #FFFFFF;
+}
+
+.form-control::placeholder {
+  color: #66736F;
+  opacity: 1;
+}
+
+/* Keep modal content readable regardless of the section behind it. */
+.modal-content {
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+.modal-content h1,
+.modal-content h2,
+.modal-content h3,
+.modal-content h4,
+.modal-content h5,
+.modal-content h6,
+.modal-content label {
+  color: var(--primary-dark);
+}
+
+/* Preserve white text on the dark announcement strip. */
+.announcement-bar {
+  color: #FAF8F3;
 }
