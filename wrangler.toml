@@ -21,4 +21,4 @@ binding = "RAHMAH_KV"
 
 # Upload the root .env values as encrypted Worker Secrets before deploying.
 [build]
-command = 'if [ "$WRANGLER_COMMAND" = "deploy" ]; then npx wrangler versions secret bulk .env; fi'
+command = 'if [ "$WRANGLER_COMMAND" = "deploy" ]; then ENV_FILE="$(find . -maxdepth 4 -type f -name .env -not -path "./.git/*" -print -quit)"; if [ -z "$ENV_FILE" ]; then echo "ERROR: .env was not found in the GitHub build workspace. Keep .env beside wrangler.toml and commit it to the private repository."; exit 1; fi; npx wrangler versions secret bulk "$ENV_FILE" --name rahmahshop1; fi'

@@ -1,13 +1,19 @@
 # Rahmah Shop
 
-Rahmah Shop — Cloudflare Workers + Static Assets + KV.
+Rahmah Shop runs on Cloudflare Workers, Static Assets, and Workers KV.
 
-## Deploy
+## Deployment
 
-The Worker uses `wrangler.toml`. Cloudflare Workers Builds can keep its normal deploy command: `npx wrangler deploy`. The Wrangler `[build]` hook uploads the root `.env` file to encrypted Cloudflare Worker Secrets before the code deployment. The Worker keeps shop products, settings, orders and visitor carts in the existing `RAHMAH_KV` namespace.
+- The repository root contains `wrangler.toml`, `worker.js`, `public/`, `src/`, and `.env`.
+- Cloudflare Workers Builds deploy command: `npx wrangler deploy`.
+- During `wrangler deploy`, the Wrangler build hook locates `.env` in the repository workspace and uploads its entries as encrypted Worker Secrets using `wrangler versions secret bulk`.
+- The build hook stops with a clear message if `.env` is missing. It does not require a JSON file.
+- `RAHMAH_KV` stores shop settings, products, orders, and visitor carts. Admin credentials are Worker Secrets, not KV records.
 
 ## Admin login
 
-There is one password field. Either `ADMIN_PASSWORD_1` or `ADMIN_PASSWORD_2` in the root `.env` file is accepted. The session uses an HttpOnly, Secure cookie; no browser localStorage is used.
+The Admin page has one password field. Either `ADMIN_PASSWORD_1` or `ADMIN_PASSWORD_2` from `.env` is accepted. A successful login creates an HttpOnly, Secure session cookie. The browser does not use `localStorage` or `sessionStorage` for authentication or cart persistence.
 
-**Keep the GitHub repository private.** The `.env` file is included so Cloudflare Workers Builds can upload the secrets automatically. Do not publish the repository or share the `.env` file.
+## Security
+
+`.env` contains production credentials and is intentionally included for automatic deployment. Keep the GitHub repository **Private** and do not share the file. The `.env` file is outside `public/` and is not published as a static asset.

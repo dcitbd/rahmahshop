@@ -1,22 +1,26 @@
-# Rahmah Shop — Cloudflare Deploy ও Admin Login
+# Rahmah Shop — Cloudflare Deployment
 
-## Deploy
+প্রজেক্টের সব ফাইল Repository-এর Root-এ থাকবে। একই Root-এ `wrangler.toml`, `worker.js`, `.env`, `public/` এবং `src/` থাকবে।
 
-1. ZIP Extract করে সব ফাইল GitHub Repository-এর root-এ Push করুন।
-2. Cloudflare Workers Builds-এর Deploy command `npx wrangler deploy` থাকলেই হবে।
-3. Git push-এর পর Cloudflare Deploy চললে `wrangler.toml`-এর build hook স্বয়ংক্রিয়ভাবে `.env` থেকে Worker Secrets আপলোড করবে এবং তারপর Worker deploy হবে।
+Cloudflare Workers Builds-এর Deploy command হবে:
+
+`npx wrangler deploy`
+
+Deploy চলার সময় `wrangler.toml`-এর build hook `.env` ফাইল খুঁজে তার Password ও Session Secret Cloudflare Worker Secrets-এ আপলোড করবে। `.env` ফাইল না পাওয়া গেলে Deploy স্পষ্ট Error দিয়ে বন্ধ হবে; JSON ফাইল প্রয়োজন নেই।
 
 ## Admin Login
+
+একটি Password field-এ নিচের যেকোনো একটি পাসওয়ার্ড ব্যবহার করা যাবে:
 
 - `Rahmah2026`
 - `Admin@123`
 
-একটি Password field-এই যেকোনো একটি ব্যবহার করুন। Username নেই। Session `HttpOnly` cookie-তে থাকে। Admin login-এর জন্য localStorage বা KV credential record ব্যবহার হয় না।
+কোনো Username বা User ID নেই। Session HttpOnly Cookie-তে থাকে। Browser localStorage বা sessionStorage ব্যবহার করা হয় না।
 
 ## Cloudflare Storage
 
-দোকানের Product, Settings, Order, Inventory এবং Visitor Cart আগের `RAHMAH_KV` binding-এ থাকে। Browser localStorage ব্যবহার করা হয় না। Cart-এর আলাদা HttpOnly cookie ID দিয়ে Cloudflare KV-তে সংরক্ষণ হয়।
+Product, Settings, Order এবং Visitor Cart Cloudflare Workers KV (`RAHMAH_KV`) ব্যবহার করে। Admin credential Cloudflare Worker Secrets-এ থাকে, KV-তে নয়।
 
-## গুরুত্বপূর্ণ নিরাপত্তা
+## নিরাপত্তা
 
-এই ZIP-এ `.env` ফাইল আছে, কারণ Cloudflare Workers Builds সেটি deploy hook দিয়ে Cloudflare Worker Secrets-এ পাঠায়। তাই GitHub Repository অবশ্যই **Private** রাখবেন। Public repository করলে `.env`-এর পাসওয়ার্ড সবাই দেখতে পারবে। `.env`-কে `public/` ফোল্ডারে রাখবেন না।
+`.env`-এ production password আছে এবং এটি GitHub-এ Push করতে হবে যাতে Deploy স্বয়ংক্রিয়ভাবে Worker Secrets সেট করতে পারে। তাই GitHub Repository অবশ্যই **Private** রাখতে হবে। `.env` `public/` ফোল্ডারে রাখবেন না।
