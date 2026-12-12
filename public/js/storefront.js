@@ -117,46 +117,98 @@
     const titleEl = $('#heroSlideTitle');
     const priceEl = $('#heroSlidePrice');
     const viewBtn = $('#heroSlideBtn');
+
+    // Always stop the previous timer before rebuilding the slider.
+    if (heroTimer) {
+      clearInterval(heroTimer);
+      heroTimer = null;
+    }
+
     if (!viewport) return;
 
-    const featured = getActiveProducts().filter((p) => p.featured);
-    const slides = featured.length ? featured : getActiveProducts();
-    if (!slides.length) return;
+    const activeProducts = getActiveProducts().filter(
+      (product) => product && product.id !== undefined && product.id !== null && String(product.id).trim() !== ''
+    );
+    const featuredProducts = activeProducts.filter((product) => Boolean(product.featured));
+    const slides = featuredProducts.length ? featuredProducts : activeProducts;
 
-    viewport.querySelectorAll('.hero-slide-img').forEach((el) => el.remove());
+    // Remove only generated slide images; keep the caption/button in place.
+    viewport.querySelectorAll('.hero-slide-img').forEach((image) => image.remove());
 
-    slides.forEach((p, idx) => {
-      const img = document.createElement('img');
-      img.src = (p.images && p.images[0]) || 'assets/images/logo.jpg';
-      img.alt = p.name;
-      img.className = `hero-slide-img ${idx === 0 ? 'active' : ''}`;
-      img.onerror = function () {
+    if (!slides.length) {
+      if (titleEl) titleEl.textContent = '';
+      if (priceEl) priceEl.textContent = '';
+      if (viewBtn) {
+        viewBtn.disabled = true;
+        viewBtn.onclick = null;
+      }
+      return;
+    }
+
+    const caption = viewport.querySelector('.hero-slide-caption');
+    const fragment = document.createDocumentFragment();
+    const slideImages = slides.map((product, slideIndex) => {
+      const image = document.createElement('img');
+      const productImages = Array.isArray(product.images) ? product.images : [];
+      const imageSource = productImages.find((source) => typeof source === 'string' && source.trim()) || 'assets/images/logo.jpg';
+
+      image.src = imageSource;
+      image.alt = product.name || 'Product image';
+      image.className = `hero-slide-img${slideIndex === 0 ? ' active' : ''}`;
+      image.dataset.productId = String(product.id);
+      image.loading = 'eager';
+      image.decoding = 'async';
+      image.onerror = function () {
+        this.onerror = null;
         this.src = 'assets/images/logo.jpg';
       };
-      viewport.insertBefore(img, viewport.firstChild);
+
+      fragment.appendChild(image);
+      return image;
     });
 
-    let idx = 0;
-    function updateHeroCaption(i) {
-      const p = slides[i];
-      if (!p) return;
-      if (titleEl) titleEl.textContent = p.name;
-      if (priceEl) priceEl.textContent = RahmahStore.formatBDT(p.salePrice || p.regularPrice);
+    // Keep the original product order. Inserting each image before firstChild
+    // reverses DOM order and makes the image, caption and View button disagree.
+    viewport.insertBefore(fragment, caption || null);
+
+    let currentSlideIndex = 0;
+
+    function showHeroSlide(index) {
+      const product = slides[index];
+      if (!product) return;
+
+      slideImages.forEach((image, imageIndex) => {
+        image.classList.toggle('active', imageIndex === index);
+      });
+
+      if (titleEl) titleEl.textContent = product.name || '';
+
+      if (priceEl) {
+        const salePrice = Number(product.salePrice);
+        const regularPrice = Number(product.regularPrice);
+        const displayPrice = salePrice > 0 ? salePrice : regularPrice;
+        priceEl.textContent = displayPrice > 0 ? RahmahStore.formatBDT(displayPrice) : '';
+      }
+
       if (viewBtn) {
-        viewBtn.onclick = () => openProductDetail(p.id);
+        viewBtn.disabled = false;
+        viewBtn.onclick = (event) => {
+          if (event) event.preventDefault();
+          // Use the exact product shown at the time of the click.
+          openProductDetail(product.id);
+        };
+        viewBtn.setAttribute('aria-label', `প্রোডাক্ট দেখুন: ${product.name || product.id}`);
       }
     }
 
-    updateHeroCaption(0);
-    if (heroTimer) clearInterval(heroTimer);
-    heroTimer = setInterval(() => {
-      const imgs = viewport.querySelectorAll('.hero-slide-img');
-      if (imgs.length <= 1) return;
-      imgs[idx].classList.remove('active');
-      idx = (idx + 1) % imgs.length;
-      imgs[idx].classList.add('active');
-      updateHeroCaption(idx);
-    }, 3800);
+    showHeroSlide(currentSlideIndex);
+
+    if (slides.length > 1) {
+      heroTimer = window.setInterval(() => {
+        currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+        showHeroSlide(currentSlideIndex);
+      }, 3800);
+    }
   }
 
   function getFilteredProducts() {
@@ -352,7 +404,7 @@
   }
 
   function openProductDetail(productId) {
-    const product = (storeState.products || []).find((p) => p.id === productId);
+    const product = (storeState.products || []).find((p) => String(p.id) === String(productId));
     if (!product) {
       showToast('প্রোডাক্টটি পাওয়া যায়নি।', 'fa-circle-exclamation');
       return;
@@ -535,7 +587,7 @@
   }
 
   async function shareProductLink(productId, channel = 'copy') {
-    const product = (storeState.products || []).find((p) => p.id === productId);
+    const product = (storeState.products || []).find((p) => String(p.id) === String(productId));
     if (!product) return;
     const url = getShareableUrl(productId);
     const text = `${product.name} — ${RahmahStore.formatBDT(product.salePrice || product.regularPrice)} | ${storeState.settings.shopName}`;
@@ -1004,6 +1056,17 @@
       runOrderTracking();
     });
 
+    // Sync across tabs when Admin makes changes
+    window.addEventListener('storage', async (ev) => {
+      if (ev.key === RahmahStore.STORAGE_KEY) {
+        storeState = await RahmahStore.loadStorefrontState();
+        applySettingsToUI();
+        renderCategoryPills();
+        renderProductGrid();
+        setupHeroSlider();
+      }
+    });
+
     // Scroll reveal observer
     const io = new IntersectionObserver(
       (entries) => {
@@ -1026,7 +1089,7 @@
 
   async function init() {
     storeState = await RahmahStore.loadStorefrontState();
-    cart = await RahmahStore.getCart();
+    cart = RahmahStore.getCart();
 
     applySettingsToUI();
     renderCategoryPills();
