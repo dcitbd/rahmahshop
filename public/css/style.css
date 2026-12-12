@@ -1132,115 +1132,23 @@ h1, h2, h3, .font-display {
 }
 
 /* ==========================================================================
-   Accessibility / Text Contrast Fix
-   Keep text readable across all homepage sections and Bootstrap components.
-   These rules intentionally avoid changing the brand palette or layout.
+   Contrast & readability safeguards
+   These scoped rules preserve the existing Rahmah palette and only correct
+   text that sits on dark/light surfaces. They intentionally avoid global
+   color/background overrides.
    ========================================================================== */
 
-/* Default readable text on the light storefront canvas */
-body,
-body .modal-content,
-body .offcanvas,
-body .dropdown-menu {
-  color: var(--ink);
+/* Dark tracking banner: keep its heading readable despite .section-heading. */
+.tracking-section .section-heading,
+.tracking-section h1,
+.tracking-section h2,
+.tracking-section h3,
+.tracking-section h4,
+.tracking-section h5 {
+  color: #FFFFFF;
 }
 
-body p,
-body li,
-body label,
-body small,
-body .form-text {
-  color: inherit;
-}
-
-/* Ensure muted text remains readable on ivory/white surfaces */
-body .text-muted,
-body .text-secondary,
-body .small.text-muted,
-body .form-text {
-  color: #53645F !important;
-}
-
-/* Headings and normal copy on light homepage sections */
-.hero-section,
-.hero-section .hero-title,
-.hero-section .hero-badge,
-.section-pad,
-.section-pad .section-heading,
-.section-pad h1,
-.section-pad h2,
-.section-pad h3,
-.section-pad h4,
-.section-pad h5,
-.section-pad p,
-.feature-card,
-.feature-card h1,
-.feature-card h2,
-.feature-card h3,
-.feature-card h4,
-.feature-card h5,
-.feature-card p,
-.shop-filter-bar,
-.shop-filter-bar label,
-.product-card,
-.product-card h1,
-.product-card h2,
-.product-card h3,
-.product-card h4,
-.product-card h5,
-.product-card p,
-.product-body {
-  color: var(--ink);
-}
-
-/* Preserve the intended dark-green headings */
-.hero-section .hero-title,
-.section-pad .section-heading,
-.feature-card h1,
-.feature-card h2,
-.feature-card h3,
-.feature-card h4,
-.feature-card h5 {
-  color: var(--primary-dark);
-}
-
-/* Hero secondary text and feature descriptions */
-.hero-section .hero-subtitle,
-.hero-section .hero-trust-item,
-.feature-card p,
-.section-pad .text-muted,
-.shop-filter-bar .text-muted {
-  color: #53645F !important;
-}
-
-/* Product details and prices on white cards */
-.product-card .product-title,
-.product-card .product-body,
-.product-card .product-description,
-.product-card .product-meta {
-  color: var(--ink);
-}
-
-.product-card .product-cat-label,
-.product-card .price-current {
-  color: var(--primary-dark);
-}
-
-/* Tracking area is dark; its heading and supporting text must stay light.
-   The inner tracking card remains dark-text on white. */
-.tracking-section,
-.tracking-section > .container,
-.tracking-section > .container h1,
-.tracking-section > .container h2,
-.tracking-section > .container h3,
-.tracking-section > .container h4,
-.tracking-section > .container p,
-.tracking-section > .container label,
-.tracking-section > .container .text-muted,
-.tracking-section > .container .text-secondary {
-  color: #FFFFFF !important;
-}
-
+/* The tracking form is a light card inside the dark banner. */
 .tracking-section .tracking-card,
 .tracking-section .tracking-card h1,
 .tracking-section .tracking-card h2,
@@ -1249,118 +1157,111 @@ body .form-text {
 .tracking-section .tracking-card h5,
 .tracking-section .tracking-card p,
 .tracking-section .tracking-card label,
-.tracking-section .tracking-card .text-muted,
-.tracking-section .tracking-card .text-secondary,
-.tracking-section .tracking-card .track-step-label {
-  color: var(--ink) !important;
+.tracking-section .tracking-card span:not(.badge),
+.tracking-section .tracking-card small {
+  color: var(--ink);
 }
 
-/* Footer has a dark background by design */
+/* Hero caption is dark; all ordinary caption text must remain light. */
+.hero-slide-caption,
+.hero-slide-caption h1,
+.hero-slide-caption h2,
+.hero-slide-caption h3,
+.hero-slide-caption h4,
+.hero-slide-caption p,
+.hero-slide-caption span,
+.hero-slide-caption small {
+  color: #FFFFFF;
+}
+
+.hero-slide-caption #heroSlidePrice {
+  color: var(--gold-light) !important;
+}
+
+/* Footer is a dark surface. Prevent muted utility text from becoming too dim. */
 .rahmah-footer,
 .rahmah-footer p,
 .rahmah-footer li,
-.rahmah-footer h1,
-.rahmah-footer h2,
-.rahmah-footer h3,
-.rahmah-footer h4,
-.rahmah-footer h5,
-.rahmah-footer .text-muted,
-.rahmah-footer .text-secondary {
-  color: rgba(250, 248, 243, 0.90) !important;
+.rahmah-footer small,
+.rahmah-footer .text-muted {
+  color: rgba(250, 248, 243, 0.82);
+}
+
+.rahmah-footer .text-muted {
+  color: rgba(250, 248, 243, 0.72) !important;
 }
 
 .rahmah-footer a {
   color: rgba(250, 248, 243, 0.88);
 }
 
-/* Dark modal headers retain white text; modal body remains dark text */
-.modal-header.text-white,
-.modal-header.text-white h1,
-.modal-header.text-white h2,
-.modal-header.text-white h3,
-.modal-header.text-white h4,
-.modal-header.text-white h5,
-.modal-header.text-white .btn-close {
-  color: #FFFFFF !important;
+.rahmah-footer a:hover,
+.rahmah-footer a:focus-visible {
+  color: var(--gold-light);
 }
 
-.modal-content,
-.modal-body,
-.modal-body p,
-.modal-body label,
-.modal-body .text-muted,
-.modal-body .text-secondary {
+/* Keep text inside light cards and panels dark and readable. */
+.feature-card,
+.shop-filter-bar,
+.product-card,
+.product-body,
+.tracking-card,
+.cart-item-row {
   color: var(--ink);
 }
 
-.modal-body .text-muted,
-.modal-body .text-secondary {
-  color: #53645F !important;
+.feature-card p,
+.product-card p,
+.product-card .small,
+.product-card small {
+  color: var(--muted);
 }
 
-/* Form controls: readable values, placeholders and labels */
-.form-label,
-.form-check-label,
-.input-group-text {
-  color: var(--ink);
-}
-
+/* Ensure form controls remain readable on their light backgrounds. */
 .form-control,
 .form-select,
+.input-group-text,
 .form-control:focus,
 .form-select:focus {
   color: var(--ink);
-  background-color: #FFFFFF;
 }
 
-.form-control::placeholder {
-  color: #66756F;
+.form-control::placeholder,
+.form-select:invalid {
+  color: #687771;
   opacity: 1;
 }
 
-/* Keep buttons legible regardless of inherited text color */
+/* Preserve readable button labels across normal, hover, and focus states. */
 .btn-emerald,
-.btn-gold,
 .btn-emerald:hover,
+.btn-emerald:focus-visible,
+.btn-gold,
 .btn-gold:hover,
+.btn-gold:focus-visible,
 .cat-pill.active,
-.variant-chip.active,
-.p-badge,
-.whatsapp-float {
-  color: #FFFFFF !important;
+.variant-chip.active {
+  color: #FFFFFF;
 }
 
-.btn-outline-emerald {
-  color: var(--primary-dark);
+/* Keyboard focus must remain visible without changing the design palette. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
 }
 
-.btn-outline-emerald:hover {
-  color: #FFFFFF !important;
-}
-
-/* Ensure links on light surfaces remain visible */
-body main a:not(.btn):not(.nav-link):not(.brand-logo-wrap),
-body main a:not(.btn):not(.nav-link):not(.brand-logo-wrap):visited {
-  color: var(--primary-dark);
-}
-
-/* Avoid accidentally inheriting white text into light cards */
-.card,
-.card-body,
-.bg-white,
-.bg-light,
-.tracking-card,
-.hero-showcase-card,
-.shop-filter-bar,
-.product-card {
-  color: var(--ink);
-}
-
-@media (prefers-contrast: more) {
-  body .text-muted,
-  body .text-secondary,
-  body .form-text {
-    color: #34443F !important;
+/* Respect reduced-motion preferences without affecting layout or colors. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
-
