@@ -232,7 +232,7 @@ h1, h2, h3, .font-display {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: #76551F;
   font-weight: 600;
 }
 
@@ -279,7 +279,7 @@ h1, h2, h3, .font-display {
 
 .btn-gold {
   background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #fff;
+  color: #1A2421;
   border: none;
   border-radius: 12px;
   padding: 11px 22px;
@@ -290,7 +290,7 @@ h1, h2, h3, .font-display {
 
 .btn-gold:hover {
   background: linear-gradient(135deg, #d4af67, var(--gold));
-  color: #fff;
+  color: #1A2421;
   transform: translateY(-2px);
 }
 
@@ -339,7 +339,7 @@ h1, h2, h3, .font-display {
   padding: 0 5px;
   border-radius: 999px;
   background: var(--gold);
-  color: #fff;
+  color: #1A2421;
   font-size: 0.72rem;
   font-weight: 700;
   display: flex;
@@ -517,7 +517,7 @@ h1, h2, h3, .font-display {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  color: var(--gold-dark);
+  color: #76551F;
   margin-bottom: 8px;
 }
 
@@ -676,7 +676,7 @@ h1, h2, h3, .font-display {
 
 .p-badge-gold {
   background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #fff;
+  color: #1A2421;
 }
 
 .p-badge-emerald {
@@ -756,7 +756,7 @@ h1, h2, h3, .font-display {
 .product-cat-label {
   font-size: 0.76rem;
   font-weight: 600;
-  color: var(--gold-dark);
+  color: #76551F;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -810,7 +810,7 @@ h1, h2, h3, .font-display {
 
 .price-old {
   font-size: 0.9rem;
-  color: #93A09C;
+  color: #65736E;
   text-decoration: line-through;
 }
 
@@ -977,7 +977,7 @@ h1, h2, h3, .font-display {
   height: 42px;
   border-radius: 50%;
   background: #EFF4F2;
-  color: #8BA09A;
+  color: #52635D;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -995,7 +995,7 @@ h1, h2, h3, .font-display {
 
 .track-step.current .track-step-circle {
   background: var(--gold);
-  color: #fff;
+  color: #1A2421;
   border-color: var(--gold-dark);
   box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.25);
   animation: pulseRing 2s infinite;
@@ -1129,63 +1129,4 @@ h1, h2, h3, .font-display {
   .track-step-label { font-size: 0.7rem; }
   .track-step-circle { width: 34px; height: 34px; font-size: 0.82rem; }
   .track-stepper::before { top: 17px; }
-}
-
-
-/* ==========================================================================
-   Accessibility: high-contrast text on light and gold surfaces
-   Keeps the existing Rahmah palette while preventing low-contrast text.
-   ========================================================================== */
-:root {
-  --gold-text: #76551F;
-  --info-text: #075B70;
-  --warning-text: #76551F;
-}
-
-/* Gold is an accent/background color; use a darker tone for readable text. */
-.brand-subtitle,
-.hero-title span,
-.section-eyebrow,
-.product-cat-label,
-.track-step-label,
-.track-step.completed .track-step-label,
-.track-step.current .track-step-label {
-  color: var(--gold-text);
-}
-
-/* Gold surfaces need dark foreground text for readable contrast. */
-.btn-gold,
-.btn-gold:hover,
-.cart-badge,
-.p-badge-gold,
-.track-step.current .track-step-circle {
-  color: #17211E;
-}
-
-/* Keep text legible if Bootstrap utility classes are used in storefront markup. */
-.text-warning {
-  color: var(--warning-text) !important;
-}
-.text-info {
-  color: var(--info-text) !important;
-}
-
-/* Ensure muted copy remains readable on the ivory/white surfaces. */
-.text-muted {
-  color: #586761 !important;
-}
-
-/* Form controls and placeholders must remain distinguishable. */
-.form-control,
-.form-select {
-  color: var(--ink);
-}
-.form-control::placeholder,
-.form-select:invalid {
-  color: #687771;
-  opacity: 1;
-}
-.form-control:focus,
-.form-select:focus {
-  color: var(--ink);
 }
