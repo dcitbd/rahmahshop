@@ -4,19 +4,19 @@
    ========================================================================== */
 
 :root {
-  --primary: #0B4F43;
-  --primary-dark: #07332B;
-  --primary-light: #146E5E;
-  --primary-soft: #E9F3F0;
+  --primary: #0B5145;
+  --primary-dark: #07352E;
+  --primary-light: #176D5C;
+  --primary-soft: #E7F1ED;
   --gold: #C5A059;
-  --gold-dark: #A6823E;
-  --gold-light: #F3E6C8;
-  --ivory: #FAF8F3;
-  --ivory-alt: #F3EFE6;
+  --gold-dark: #76521D;
+  --gold-light: #F4E8C9;
+  --ivory: #F7F8F5;
+  --ivory-alt: #EDF2EF;
   --surface: #FFFFFF;
-  --ink: #1A2421;
-  --muted: #5A6B66;
-  --border: rgba(11, 79, 67, 0.12);
+  --ink: #17231F;
+  --muted: #53645F;
+  --border: rgba(11, 81, 69, 0.14);
   --shadow-sm: 0 6px 20px rgba(7, 51, 43, 0.06);
   --shadow-md: 0 14px 36px rgba(7, 51, 43, 0.10);
   --shadow-lg: 0 24px 55px rgba(7, 51, 43, 0.16);
@@ -1129,4 +1129,164 @@ h1, h2, h3, .font-display {
   .track-step-label { font-size: 0.7rem; }
   .track-step-circle { width: 34px; height: 34px; font-size: 0.82rem; }
   .track-stepper::before { top: 17px; }
+}
+
+
+/* ==========================================================================
+   Readability and section-colour refinement
+   Visual-only overrides: layout, component structure and behaviour unchanged.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--ink);
+}
+
+/* Give the main homepage areas clear separation instead of one flat backdrop. */
+.hero-section {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(197, 160, 89, 0.19), transparent 40%),
+    radial-gradient(circle at 88% 75%, rgba(11, 81, 69, 0.13), transparent 45%),
+    linear-gradient(145deg, #EAF2ED 0%, #F7F3E9 100%);
+}
+
+#collection {
+  background-color: #FBFCFA;
+  border-top: 1px solid #E9EFEB;
+  border-bottom: 1px solid #E9EFEB;
+}
+
+#why-us {
+  background-color: #EEF3EF;
+  border-top: 1px solid #E2EAE4;
+  border-bottom: 1px solid #E2EAE4;
+}
+
+/* Brand gold is reserved for decoration; readable text uses a deeper gold. */
+.brand-subtitle,
+.section-eyebrow,
+.product-cat-label {
+  color: var(--gold-dark);
+}
+
+.hero-title,
+.section-heading {
+  color: var(--primary-dark);
+}
+
+.hero-subtitle,
+.track-step-label {
+  color: var(--muted);
+}
+
+/* Solid gold actions need a dark enough surface for white labels and icons. */
+.btn-gold,
+.btn-gold:focus {
+  background: linear-gradient(135deg, #76521D 0%, #624515 100%);
+  color: #FFFFFF;
+}
+
+.btn-gold:hover,
+.btn-gold:active {
+  background: linear-gradient(135deg, #805B24 0%, #6B4A19 100%);
+  color: #FFFFFF;
+}
+
+.cart-badge,
+.p-badge-gold {
+  background: linear-gradient(135deg, #76521D 0%, #624515 100%);
+  color: #FFFFFF;
+}
+
+.price-old {
+  color: #66756F;
+}
+
+/* Tracking-step indicators remain distinct on their pale base and on gold. */
+.track-step-circle {
+  background: #EDF2EF;
+  color: #4E625B;
+  border-color: #C7D4CD;
+}
+
+.track-step.current .track-step-circle {
+  background: #76521D;
+  color: #FFFFFF;
+  border-color: #624515;
+}
+
+.track-step.completed .track-step-circle {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.track-step.completed .track-step-label,
+.track-step.current .track-step-label {
+  color: var(--primary-dark);
+}
+
+.tracking-section .opacity-75 {
+  color: #EAF3EF !important;
+  opacity: 1 !important;
+}
+
+/* Form controls: legible entered text, labels, borders and placeholder text. */
+.form-control,
+.form-select,
+.input-group-text,
+.form-control:focus,
+.form-select:focus {
+  color: #17231F;
+}
+
+.form-control,
+.form-select,
+.input-group-text {
+  border-color: #C7D3CD;
+}
+
+.form-control::placeholder,
+.form-select:invalid {
+  color: #66756F;
+  opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0B5145;
+  box-shadow: 0 0 0 0.2rem rgba(11, 81, 69, 0.14);
+}
+
+/* The floating contact control also receives a high-contrast green. */
+.whatsapp-float {
+  background: #0F7A43;
+  color: #FFFFFF;
+}
+
+/* Clear keyboard focus without changing the normal button appearance. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #B68A3F;
+  outline-offset: 3px;
+}
+
+/* Keep the footer's light foreground distinct from its deep background. */
+.rahmah-footer {
+  background: #052A24;
+  color: #F2F5F2;
+}
+
+.rahmah-footer a {
+  color: #E6EEE9;
+}
+
+.rahmah-footer a:hover {
+  color: var(--gold-light);
 }
