@@ -9,13 +9,13 @@
   --primary-light: #146E5E;
   --primary-soft: #E9F3F0;
   --gold: #C5A059;
-  --gold-dark: #76551F;
+  --gold-dark: #A6823E;
   --gold-light: #F3E6C8;
   --ivory: #FAF8F3;
   --ivory-alt: #F3EFE6;
   --surface: #FFFFFF;
   --ink: #1A2421;
-  --muted: #53645E;
+  --muted: #5A6B66;
   --border: rgba(11, 79, 67, 0.12);
   --shadow-sm: 0 6px 20px rgba(7, 51, 43, 0.06);
   --shadow-md: 0 14px 36px rgba(7, 51, 43, 0.10);
@@ -278,8 +278,8 @@ h1, h2, h3, .font-display {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, #D4AF67, #C5A059);
-  color: var(--primary-dark);
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
   border: none;
   border-radius: 12px;
   padding: 11px 22px;
@@ -289,8 +289,8 @@ h1, h2, h3, .font-display {
 }
 
 .btn-gold:hover {
-  background: linear-gradient(135deg, #E0BF7D, #D4AF67);
-  color: var(--primary-dark);
+  background: linear-gradient(135deg, #d4af67, var(--gold));
+  color: #fff;
   transform: translateY(-2px);
 }
 
@@ -339,7 +339,7 @@ h1, h2, h3, .font-display {
   padding: 0 5px;
   border-radius: 999px;
   background: var(--gold);
-  color: var(--primary-dark);
+  color: #fff;
   font-size: 0.72rem;
   font-weight: 700;
   display: flex;
@@ -511,21 +511,6 @@ h1, h2, h3, .font-display {
   padding: 76px 0;
 }
 
-/* Homepage section surfaces: alternate backgrounds so adjacent sections never blend. */
-#collection.section-pad {
-  background: #F3EFE6;
-}
-
-#why-us.section-pad {
-  background: #E9F3F0;
-}
-
-#collection .text-muted,
-#why-us .text-muted,
-.hero-floating-chip .text-muted {
-  color: var(--muted) !important;
-}
-
 .section-eyebrow {
   display: inline-block;
   font-size: 0.82rem;
@@ -690,8 +675,8 @@ h1, h2, h3, .font-display {
 }
 
 .p-badge-gold {
-  background: linear-gradient(135deg, #D4AF67, #C5A059);
-  color: var(--primary-dark);
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #fff;
 }
 
 .p-badge-emerald {
@@ -825,7 +810,7 @@ h1, h2, h3, .font-display {
 
 .price-old {
   font-size: 0.9rem;
-  color: #5F706B;
+  color: #93A09C;
   text-decoration: line-through;
 }
 
@@ -992,7 +977,7 @@ h1, h2, h3, .font-display {
   height: 42px;
   border-radius: 50%;
   background: #EFF4F2;
-  color: #53645E;
+  color: #8BA09A;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1010,7 +995,7 @@ h1, h2, h3, .font-display {
 
 .track-step.current .track-step-circle {
   background: var(--gold);
-  color: var(--primary-dark);
+  color: #fff;
   border-color: var(--gold-dark);
   box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.25);
   animation: pulseRing 2s infinite;
