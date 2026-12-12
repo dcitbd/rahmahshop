@@ -146,6 +146,11 @@
     }
 
     const caption = viewport.querySelector('.hero-slide-caption');
+    // insertBefore requires a direct child reference. Some deployed markup may
+    // wrap the caption, so use it only when it belongs directly to the viewport.
+    const captionAnchor = caption && caption.parentElement === viewport ? caption : null;
+    if (caption) caption.style.zIndex = '2';
+
     const fragment = document.createDocumentFragment();
     const slideImages = slides.map((product, slideIndex) => {
       const image = document.createElement('img');
@@ -169,7 +174,7 @@
 
     // Keep the original product order. Inserting each image before firstChild
     // reverses DOM order and makes the image, caption and View button disagree.
-    viewport.insertBefore(fragment, caption || null);
+    viewport.insertBefore(fragment, captionAnchor);
 
     let currentSlideIndex = 0;
 
@@ -1067,16 +1072,20 @@
       }
     });
 
-    // Scroll reveal observer
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) en.target.classList.add('visible');
-        });
-      },
-      { threshold: 0.1 }
-    );
-    $$('.reveal').forEach((el) => io.observe(el));
+    // Scroll reveal observer (with a safe fallback for unsupported browsers).
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) en.target.classList.add('visible');
+          });
+        },
+        { threshold: 0.1 }
+      );
+      $$('.reveal').forEach((el) => io.observe(el));
+    } else {
+      $$('.reveal').forEach((el) => el.classList.add('visible'));
+    }
   }
 
   
@@ -1131,5 +1140,29 @@
     removeCartItem
   };
 
-  document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('DOMContentLoaded', () => {
+    init().catch((error) => {
+      console.error('[Rahmah Shop] Storefront initialization failed:', error);
+
+      // Do not leave a full-page preloader blocking the site when an optional
+      // storefront feature or network request fails.
+      try {
+        if (!storeState && window.RahmahStore && typeof RahmahStore.createDefaultState === 'function') {
+          storeState = RahmahStore.createDefaultState();
+        }
+        if (storeState) {
+          if (!Array.isArray(storeState.products)) storeState.products = [];
+          if (!storeState.settings) storeState.settings = {};
+          try { renderCategoryPills(); } catch (renderError) { console.error(renderError); }
+          try { renderProductGrid(); } catch (renderError) { console.error(renderError); }
+          try { setupHeroSlider(); } catch (sliderError) { console.error(sliderError); }
+          try { renderCartUI(); } catch (cartError) { console.error(cartError); }
+        }
+      } catch (fallbackError) {
+        console.error('[Rahmah Shop] Fallback rendering failed:', fallbackError);
+      }
+
+      hidePreloader();
+    });
+  });
 })();
