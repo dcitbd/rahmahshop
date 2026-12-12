@@ -1131,137 +1131,61 @@ h1, h2, h3, .font-display {
   .track-stepper::before { top: 17px; }
 }
 
+
 /* ==========================================================================
-   Contrast & readability safeguards
-   These scoped rules preserve the existing Rahmah palette and only correct
-   text that sits on dark/light surfaces. They intentionally avoid global
-   color/background overrides.
+   Accessibility: high-contrast text on light and gold surfaces
+   Keeps the existing Rahmah palette while preventing low-contrast text.
    ========================================================================== */
-
-/* Dark tracking banner: keep its heading readable despite .section-heading. */
-.tracking-section .section-heading,
-.tracking-section h1,
-.tracking-section h2,
-.tracking-section h3,
-.tracking-section h4,
-.tracking-section h5 {
-  color: #FFFFFF;
+:root {
+  --gold-text: #76551F;
+  --info-text: #075B70;
+  --warning-text: #76551F;
 }
 
-/* The tracking form is a light card inside the dark banner. */
-.tracking-section .tracking-card,
-.tracking-section .tracking-card h1,
-.tracking-section .tracking-card h2,
-.tracking-section .tracking-card h3,
-.tracking-section .tracking-card h4,
-.tracking-section .tracking-card h5,
-.tracking-section .tracking-card p,
-.tracking-section .tracking-card label,
-.tracking-section .tracking-card span:not(.badge),
-.tracking-section .tracking-card small {
-  color: var(--ink);
+/* Gold is an accent/background color; use a darker tone for readable text. */
+.brand-subtitle,
+.hero-title span,
+.section-eyebrow,
+.product-cat-label,
+.track-step-label,
+.track-step.completed .track-step-label,
+.track-step.current .track-step-label {
+  color: var(--gold-text);
 }
 
-/* Hero caption is dark; all ordinary caption text must remain light. */
-.hero-slide-caption,
-.hero-slide-caption h1,
-.hero-slide-caption h2,
-.hero-slide-caption h3,
-.hero-slide-caption h4,
-.hero-slide-caption p,
-.hero-slide-caption span,
-.hero-slide-caption small {
-  color: #FFFFFF;
+/* Gold surfaces need dark foreground text for readable contrast. */
+.btn-gold,
+.btn-gold:hover,
+.cart-badge,
+.p-badge-gold,
+.track-step.current .track-step-circle {
+  color: #17211E;
 }
 
-.hero-slide-caption #heroSlidePrice {
-  color: var(--gold-light) !important;
+/* Keep text legible if Bootstrap utility classes are used in storefront markup. */
+.text-warning {
+  color: var(--warning-text) !important;
+}
+.text-info {
+  color: var(--info-text) !important;
 }
 
-/* Footer is a dark surface. Prevent muted utility text from becoming too dim. */
-.rahmah-footer,
-.rahmah-footer p,
-.rahmah-footer li,
-.rahmah-footer small,
-.rahmah-footer .text-muted {
-  color: rgba(250, 248, 243, 0.82);
+/* Ensure muted copy remains readable on the ivory/white surfaces. */
+.text-muted {
+  color: #586761 !important;
 }
 
-.rahmah-footer .text-muted {
-  color: rgba(250, 248, 243, 0.72) !important;
-}
-
-.rahmah-footer a {
-  color: rgba(250, 248, 243, 0.88);
-}
-
-.rahmah-footer a:hover,
-.rahmah-footer a:focus-visible {
-  color: var(--gold-light);
-}
-
-/* Keep text inside light cards and panels dark and readable. */
-.feature-card,
-.shop-filter-bar,
-.product-card,
-.product-body,
-.tracking-card,
-.cart-item-row {
-  color: var(--ink);
-}
-
-.feature-card p,
-.product-card p,
-.product-card .small,
-.product-card small {
-  color: var(--muted);
-}
-
-/* Ensure form controls remain readable on their light backgrounds. */
+/* Form controls and placeholders must remain distinguishable. */
 .form-control,
-.form-select,
-.input-group-text,
-.form-control:focus,
-.form-select:focus {
+.form-select {
   color: var(--ink);
 }
-
 .form-control::placeholder,
 .form-select:invalid {
   color: #687771;
   opacity: 1;
 }
-
-/* Preserve readable button labels across normal, hover, and focus states. */
-.btn-emerald,
-.btn-emerald:hover,
-.btn-emerald:focus-visible,
-.btn-gold,
-.btn-gold:hover,
-.btn-gold:focus-visible,
-.cat-pill.active,
-.variant-chip.active {
-  color: #FFFFFF;
-}
-
-/* Keyboard focus must remain visible without changing the design palette. */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid var(--gold-dark);
-  outline-offset: 3px;
-}
-
-/* Respect reduced-motion preferences without affecting layout or colors. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+.form-control:focus,
+.form-select:focus {
+  color: var(--ink);
 }
