@@ -12,6 +12,10 @@ Rahmah Shop runs on Cloudflare Workers, Static Assets, and Workers KV.
 - The script prefers the visible `rahmahshop.env` file and falls back to `.env`.
 - Both files use dotenv `KEY=VALUE` syntax; no JSON file is used.
 
+## Required KV Namespace Binding
+
+Before deploying, connect the existing Cloudflare KV namespace used by this shop. The `RAHMAH_KV` binding requires its real namespace ID. See `KV-BINDING-SETUP-BN.md`, then run `sh scripts/configure-kv.sh YOUR_EXISTING_32_CHARACTER_KV_ID` before `npx wrangler deploy`. Do not create a new namespace if existing products and orders must be preserved.
+
 ## Admin Login
 
 The Admin page has one Password field. Either `ADMIN_PASSWORD_1` or `ADMIN_PASSWORD_2` is accepted. No username or user ID is required. The session is stored in an HttpOnly cookie. The browser does not use localStorage or sessionStorage for authentication or cart persistence.

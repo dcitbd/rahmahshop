@@ -10,6 +10,10 @@
 - Script প্রথমে দৃশ্যমান `rahmahshop.env` খোঁজে; এটি না থাকলে `.env` ব্যবহার করে।
 - GitHub-এর browser upload-এ hidden `.env` বাদ পড়লেও `rahmahshop.env` দৃশ্যমান থাকে এবং upload হয়।
 
+## KV Namespace ID (অবশ্যই প্রয়োজন)
+
+`RAHMAH_KV` binding-এর জন্য Cloudflare-এর existing KV namespace ID আবশ্যক। আগের namespace-এর ID বের করে deploy-এর আগে চালান: `sh scripts/configure-kv.sh YOUR_EXISTING_32_CHARACTER_KV_ID`। বিস্তারিত `KV-BINDING-SETUP-BN.md` ফাইলে দেওয়া আছে। পুরোনো অর্ডার/প্রোডাক্ট ডেটা রাখতে নতুন KV namespace তৈরি করবেন না।
+
 ## Admin Login
 
 একটি Password field থাকবে। নিচের যেকোনো একটি পাসওয়ার্ড ব্যবহার করা যাবে:

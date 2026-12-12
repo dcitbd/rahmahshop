@@ -881,7 +881,25 @@
     }
 
     // The API returns only matching tracking information, not the full customer order database.
-    const matchedOrders = await RahmahStore.trackOrders(q);
+    // Surface server/KV errors in the tracking panel instead of leaving the form apparently unresponsive.
+    resultBox.innerHTML = `
+      <div class="alert alert-info rounded-4 mt-4 mb-0" role="status">
+        <i class="fa-solid fa-spinner fa-spin me-2"></i>অর্ডারের তথ্য খোঁজা হচ্ছে...
+      </div>`;
+    let matchedOrders;
+    try {
+      matchedOrders = await RahmahStore.trackOrders(q);
+    } catch (error) {
+      const message = error && error.message ? error.message : 'সার্ভার থেকে অর্ডারের তথ্য আনা যায়নি।';
+      resultBox.innerHTML = `
+        <div class="alert alert-danger rounded-4 mt-4 mb-0" role="alert">
+          <div class="fw-bold mb-1"><i class="fa-solid fa-triangle-exclamation me-2"></i>অর্ডার ট্র্যাক করা যাচ্ছে না</div>
+          <div>${RahmahStore.escapeHtml(message)}</div>
+          <div class="small mt-2">Cloudflare Worker-এর RAHMAH_KV স্টোরেজ সংযোগ ঠিক আছে কিনা যাচাই করুন।</div>
+        </div>`;
+      console.error('[Rahmah Shop] Order tracking failed:', error);
+      return;
+    }
 
     if (!matchedOrders.length) {
       resultBox.innerHTML = `
