@@ -155,7 +155,7 @@ body {
 
 .admin-nav-btn.active {
   background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-  color: #fff;
+  color: #1A2421;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
 }
 
@@ -419,40 +419,30 @@ body {
 
 
 /* ==========================================================================
-   Accessibility: high-contrast text on light and gold surfaces
+   Accessibility contrast corrections
+   These rules correct low-contrast text/background combinations found in
+   the original storefront and admin styles without changing layout.
    ========================================================================== */
-:root {
-  --gold-text: #76551F;
-  --info-text: #075B70;
-  --warning-text: #76551F;
+
+/* Bootstrap's default warning/info text is too pale on white KPI cards. */
+.admin-main .text-warning,
+.admin-main .kpi-icon.bg-warning-subtle {
+  color: #76551F !important;
 }
 
-/* Active navigation uses a gold background: dark text is more readable. */
-.admin-nav-btn.active,
-.admin-nav-btn.active:hover {
-  color: #17211E;
+.admin-main .text-info,
+.admin-main .kpi-icon.bg-info-subtle {
+  color: #075B70 !important;
 }
 
-/* Gold accents used as text on white/ivory panels. */
-.dc-label,
-.text-warning {
-  color: var(--warning-text) !important;
-}
-.text-info {
-  color: var(--info-text) !important;
-}
-.text-muted {
-  color: #586761 !important;
+/* Keep all active sidebar labels readable on the gold active background. */
+.admin-sidebar .admin-nav-btn.active,
+.admin-sidebar .admin-nav-btn.active:hover,
+.admin-sidebar .admin-nav-btn.active:focus {
+  color: #1A2421;
 }
 
-/* Ensure controls remain readable on the admin's light surfaces. */
-.form-control,
-.form-select,
-.form-control:focus,
-.form-select:focus {
-  color: var(--ink);
-}
-.form-control::placeholder {
-  color: #687771;
-  opacity: 1;
+/* Ensure active button icons inherit the corrected foreground color. */
+.admin-sidebar .admin-nav-btn.active i {
+  color: inherit;
 }
