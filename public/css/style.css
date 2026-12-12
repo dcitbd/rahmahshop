@@ -1131,200 +1131,236 @@ h1, h2, h3, .font-display {
   .track-stepper::before { top: 17px; }
 }
 
-
 /* ==========================================================================
-   Accessibility / Homepage Contrast Fix
-   Explicit foreground colors for every homepage content area.
-   Keeps the existing Rahmah palette and component backgrounds unchanged.
+   Accessibility / Text Contrast Fix
+   Keep text readable across all homepage sections and Bootstrap components.
+   These rules intentionally avoid changing the brand palette or layout.
    ========================================================================== */
 
-/* Default readable text on the ivory page background */
+/* Default readable text on the light storefront canvas */
 body,
-main,
-#home,
-#collection,
-#why-us {
+body .modal-content,
+body .offcanvas,
+body .dropdown-menu {
   color: var(--ink);
 }
 
-#home p,
-#collection p,
-#why-us p,
-#home li,
-#collection li,
-#why-us li {
-  color: var(--muted);
+body p,
+body li,
+body label,
+body small,
+body .form-text {
+  color: inherit;
 }
 
-/* Navigation */
-.rahmah-navbar,
-.rahmah-navbar .navbar-brand,
-.rahmah-navbar .nav-link {
-  color: var(--ink);
-}
-.rahmah-navbar .nav-link:hover,
-.rahmah-navbar .nav-link:focus,
-.rahmah-navbar .nav-link.active {
-  color: var(--primary-dark);
+/* Ensure muted text remains readable on ivory/white surfaces */
+body .text-muted,
+body .text-secondary,
+body .small.text-muted,
+body .form-text {
+  color: #53645F !important;
 }
 
-/* Hero: dark text on the light hero background */
-.hero-section { color: var(--ink); }
-.hero-title,
-.hero-title strong,
-.hero-title b { color: var(--primary-dark); }
-.hero-title span { color: var(--gold-dark); }
-.hero-subtitle { color: #52635E; }
-.hero-trust-item { color: #263A34; }
-.hero-badge { color: var(--primary-dark); }
-
-/* Hero product caption: white text on the dark translucent caption */
-.hero-slide-caption { color: #FFFFFF; }
-.hero-slide-caption,
-.hero-slide-caption * { color: #FFFFFF; }
-.hero-slide-caption .hero-slide-price,
-.hero-slide-caption [id*="Price"],
-.hero-slide-caption [class*="price"] { color: var(--gold-light); }
-.hero-floating-chip { color: var(--primary-dark); }
-.hero-floating-chip .text-muted { color: #52635E !important; }
-
-/* Section headings and descriptive copy */
-.section-eyebrow { color: var(--gold-dark); }
-.section-heading { color: var(--primary-dark); }
-#collection .section-heading,
-#why-us .section-heading { color: var(--primary-dark); }
-#collection .text-muted,
-#why-us .text-muted { color: #596963 !important; }
-
-/* Feature cards */
-.feature-card {
-  color: var(--ink);
-  background-color: #FFFFFF;
-}
+/* Headings and normal copy on light homepage sections */
+.hero-section,
+.hero-section .hero-title,
+.hero-section .hero-badge,
+.section-pad,
+.section-pad .section-heading,
+.section-pad h1,
+.section-pad h2,
+.section-pad h3,
+.section-pad h4,
+.section-pad h5,
+.section-pad p,
+.feature-card,
 .feature-card h1,
 .feature-card h2,
 .feature-card h3,
 .feature-card h4,
 .feature-card h5,
-.feature-card h6,
-.feature-card strong,
-.feature-card b { color: var(--primary-dark); }
 .feature-card p,
-.feature-card li,
-.feature-card .text-muted { color: #53645E !important; }
-
-/* Product filter and product cards */
-.shop-filter-bar { color: var(--ink); background-color: #FFFFFF; }
-.cat-pill { color: var(--ink); }
-.cat-pill.active { color: #FFFFFF; }
-.product-card { color: var(--ink); background-color: #FFFFFF; }
-.product-card .product-title,
+.shop-filter-bar,
+.shop-filter-bar label,
+.product-card,
 .product-card h1,
 .product-card h2,
 .product-card h3,
 .product-card h4,
 .product-card h5,
-.product-card h6 { color: var(--ink); }
-.product-card .product-cat-label { color: #87672E; }
-.product-card .price-current { color: var(--primary-dark); }
-.product-card .price-old { color: #687771; }
-.product-card .text-muted { color: #596963 !important; }
-
-/* Order tracking: white copy on dark section; dark copy inside the white card */
-.tracking-section { color: #FFFFFF; }
-.tracking-section .section-eyebrow { color: var(--gold-light); }
-.tracking-section .section-heading,
-.tracking-section h1,
-.tracking-section h2,
-.tracking-section h3 { color: #FFFFFF; }
-.tracking-section > .container > p,
-.tracking-section > .container .lead { color: rgba(255,255,255,0.90); }
-.tracking-card {
+.product-card p,
+.product-body {
   color: var(--ink);
-  background-color: #FFFFFF;
 }
-.tracking-card h1,
-.tracking-card h2,
-.tracking-card h3,
-.tracking-card h4,
-.tracking-card h5,
-.tracking-card h6,
-.tracking-card label { color: var(--primary-dark); }
-.tracking-card p,
-.tracking-card .text-muted,
-.tracking-card .track-step-label { color: #53645E !important; }
-.tracking-card .track-step.completed .track-step-label,
-.tracking-card .track-step.current .track-step-label { color: var(--primary-dark) !important; }
 
-/* Footer: light copy on dark green background */
-.rahmah-footer { color: rgba(255,255,255,0.90); }
+/* Preserve the intended dark-green headings */
+.hero-section .hero-title,
+.section-pad .section-heading,
+.feature-card h1,
+.feature-card h2,
+.feature-card h3,
+.feature-card h4,
+.feature-card h5 {
+  color: var(--primary-dark);
+}
+
+/* Hero secondary text and feature descriptions */
+.hero-section .hero-subtitle,
+.hero-section .hero-trust-item,
+.feature-card p,
+.section-pad .text-muted,
+.shop-filter-bar .text-muted {
+  color: #53645F !important;
+}
+
+/* Product details and prices on white cards */
+.product-card .product-title,
+.product-card .product-body,
+.product-card .product-description,
+.product-card .product-meta {
+  color: var(--ink);
+}
+
+.product-card .product-cat-label,
+.product-card .price-current {
+  color: var(--primary-dark);
+}
+
+/* Tracking area is dark; its heading and supporting text must stay light.
+   The inner tracking card remains dark-text on white. */
+.tracking-section,
+.tracking-section > .container,
+.tracking-section > .container h1,
+.tracking-section > .container h2,
+.tracking-section > .container h3,
+.tracking-section > .container h4,
+.tracking-section > .container p,
+.tracking-section > .container label,
+.tracking-section > .container .text-muted,
+.tracking-section > .container .text-secondary {
+  color: #FFFFFF !important;
+}
+
+.tracking-section .tracking-card,
+.tracking-section .tracking-card h1,
+.tracking-section .tracking-card h2,
+.tracking-section .tracking-card h3,
+.tracking-section .tracking-card h4,
+.tracking-section .tracking-card h5,
+.tracking-section .tracking-card p,
+.tracking-section .tracking-card label,
+.tracking-section .tracking-card .text-muted,
+.tracking-section .tracking-card .text-secondary,
+.tracking-section .tracking-card .track-step-label {
+  color: var(--ink) !important;
+}
+
+/* Footer has a dark background by design */
+.rahmah-footer,
+.rahmah-footer p,
+.rahmah-footer li,
 .rahmah-footer h1,
 .rahmah-footer h2,
 .rahmah-footer h3,
 .rahmah-footer h4,
 .rahmah-footer h5,
-.rahmah-footer h6,
-.rahmah-footer .text-white { color: #FFFFFF; }
-.rahmah-footer p,
-.rahmah-footer li,
-.rahmah-footer small { color: rgba(255,255,255,0.84); }
-.rahmah-footer a { color: rgba(255,255,255,0.88); }
-
-/* Modal and offcanvas content: dark text on light surfaces */
-.modal-content,
-.modal-content .modal-body,
-.offcanvas,
-.offcanvas .offcanvas-body {
-  color: var(--ink);
+.rahmah-footer .text-muted,
+.rahmah-footer .text-secondary {
+  color: rgba(250, 248, 243, 0.90) !important;
 }
-.modal-content h1,
-.modal-content h2,
-.modal-content h3,
-.modal-content h4,
-.modal-content h5,
-.modal-content h6,
-.offcanvas h1,
-.offcanvas h2,
-.offcanvas h3,
-.offcanvas h4,
-.offcanvas h5,
-.offcanvas h6 { color: var(--primary-dark); }
-.modal-content .text-muted,
-.offcanvas .text-muted { color: #596963 !important; }
+
+.rahmah-footer a {
+  color: rgba(250, 248, 243, 0.88);
+}
+
+/* Dark modal headers retain white text; modal body remains dark text */
 .modal-header.text-white,
 .modal-header.text-white h1,
 .modal-header.text-white h2,
 .modal-header.text-white h3,
 .modal-header.text-white h4,
 .modal-header.text-white h5,
-.modal-header.text-white h6 { color: #FFFFFF; }
+.modal-header.text-white .btn-close {
+  color: #FFFFFF !important;
+}
 
-/* Form controls and placeholders remain readable */
-.form-control,
-.form-select,
+.modal-content,
+.modal-body,
+.modal-body p,
+.modal-body label,
+.modal-body .text-muted,
+.modal-body .text-secondary {
+  color: var(--ink);
+}
+
+.modal-body .text-muted,
+.modal-body .text-secondary {
+  color: #53645F !important;
+}
+
+/* Form controls: readable values, placeholders and labels */
+.form-label,
+.form-check-label,
 .input-group-text {
   color: var(--ink);
 }
-.form-control::placeholder { color: #687771; opacity: 1; }
-.form-label { color: var(--primary-dark); }
 
-/* Keep intentionally light text on dark buttons and colored badges */
-.btn-emerald,
-.btn-emerald:hover,
-.btn-gold,
-.btn-gold:hover,
-.cat-pill.active,
-.p-badge-gold,
-.p-badge-emerald,
-.p-badge-discount,
-.variant-chip.active {
-  color: #FFFFFF;
+.form-control,
+.form-select,
+.form-control:focus,
+.form-select:focus {
+  color: var(--ink);
+  background-color: #FFFFFF;
 }
 
-/* Links on light page sections */
-#home a:not(.btn):not(.whatsapp-float),
-#collection a:not(.btn),
-#why-us a:not(.btn) { color: var(--primary-dark); }
-#home a:not(.btn):not(.whatsapp-float):hover,
-#collection a:not(.btn):hover,
-#why-us a:not(.btn):hover { color: var(--gold-dark); }
+.form-control::placeholder {
+  color: #66756F;
+  opacity: 1;
+}
+
+/* Keep buttons legible regardless of inherited text color */
+.btn-emerald,
+.btn-gold,
+.btn-emerald:hover,
+.btn-gold:hover,
+.cat-pill.active,
+.variant-chip.active,
+.p-badge,
+.whatsapp-float {
+  color: #FFFFFF !important;
+}
+
+.btn-outline-emerald {
+  color: var(--primary-dark);
+}
+
+.btn-outline-emerald:hover {
+  color: #FFFFFF !important;
+}
+
+/* Ensure links on light surfaces remain visible */
+body main a:not(.btn):not(.nav-link):not(.brand-logo-wrap),
+body main a:not(.btn):not(.nav-link):not(.brand-logo-wrap):visited {
+  color: var(--primary-dark);
+}
+
+/* Avoid accidentally inheriting white text into light cards */
+.card,
+.card-body,
+.bg-white,
+.bg-light,
+.tracking-card,
+.hero-showcase-card,
+.shop-filter-bar,
+.product-card {
+  color: var(--ink);
+}
+
+@media (prefers-contrast: more) {
+  body .text-muted,
+  body .text-secondary,
+  body .form-text {
+    color: #34443F !important;
+  }
+}
+
