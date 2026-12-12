@@ -1,0 +1,679 @@
+/* ==========================================================================
+   Rahmah Shop — Enhanced Admin Panel Stylesheet (v2)
+   ========================================================================== */
+
+:root {
+  --primary: #0B5B4D;
+  --primary-dark: #052D27;
+  --primary-soft: #E7F1EC;
+  --gold: #C5A059;
+  --gold-dark: #795016;
+  --gold-light: #F2DCA8;
+  --ivory: #F3F7F4;
+  --surface: #FFFFFF;
+  --ink: #17231F;
+  --muted: #53645F;
+  --border: rgba(11, 81, 69, 0.14);
+  --shadow-sm: 0 6px 18px rgba(7, 51, 43, 0.06);
+  --shadow-md: 0 14px 32px rgba(7, 51, 43, 0.10);
+}
+
+body {
+  font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ==================== Luxury Admin Preloader ==================== */
+.rahmah-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(197, 160, 89, 0.22), transparent 55%),
+    linear-gradient(155deg, #052620 0%, #0B4F43 52%, #062D26 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+.rahmah-preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.preloader-emblem {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.preloader-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(197, 160, 89, 0.18);
+  border-top-color: var(--gold);
+  border-right-color: var(--gold-light);
+  animation: adminSpin 1.3s linear infinite;
+}
+.preloader-logo {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 28px rgba(197, 160, 89, 0.42);
+}
+.preloader-brand {
+  color: #FAF8F3;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.preloader-sub {
+  color: var(--gold-light);
+  font-size: 0.82rem;
+}
+@keyframes adminSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Login Overlay */
+.admin-login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(197, 160, 89, 0.22), transparent 40%),
+    linear-gradient(155deg, var(--primary-dark), var(--primary));
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 430px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(197, 160, 89, 0.5);
+}
+
+.admin-login-logo {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Layout */
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 268px;
+  background: linear-gradient(180deg, var(--primary-dark) 0%, #093E35 100%);
+  color: #fff;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: 2px solid rgba(197, 160, 89, 0.35);
+}
+
+.admin-nav-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.82);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  transition: all 0.25s ease;
+}
+
+.admin-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+
+.admin-nav-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: #1A2421;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.admin-main {
+  flex: 1;
+  padding: 24px 28px;
+  overflow-x: hidden;
+}
+
+.admin-topbar {
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* KPI Cards */
+.kpi-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.kpi-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.kpi-digital-val {
+  font-family: 'Plus Jakarta Sans', monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+
+/* Digital Counter Filter Bar (Products & Orders) */
+.digital-counter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.digital-counter-card {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.digital-counter-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.digital-counter-card.active {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(11, 79, 67, 0.24);
+}
+
+.digital-counter-card.active .dc-label {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.digital-counter-card.active .dc-num {
+  color: var(--gold-light);
+}
+
+.dc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dc-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.dc-num {
+  font-family: 'Plus Jakarta Sans', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  line-height: 1.1;
+}
+
+/* Charts */
+.chart-wrap {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+
+/* Panels */
+.panel-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Rock-Solid Scrollable Product Modal on ALL screen sizes */
+#productFormModal .modal-dialog {
+  max-height: calc(100vh - 2rem);
+}
+
+#productFormModal .modal-content {
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+}
+
+#productFormModal .modal-header,
+#productFormModal .modal-footer {
+  flex-shrink: 0;
+}
+
+#productFormModal .modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Image URL Live Preview Grid */
+.url-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.url-preview-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: var(--ivory);
+  transition: all 0.2s ease;
+}
+
+.url-preview-card.is-cover {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.25);
+}
+
+.url-preview-card img {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  display: block;
+}
+
+.url-preview-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px;
+  background: #fff;
+  border-top: 1px solid var(--border);
+}
+
+.url-preview-status {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+/* Variant Row */
+.variant-builder-row {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+/* Status Badges */
+.status-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-block;
+}
+.status-Pending { background: #FFF3CD; color: #856404; }
+.status-Confirmed { background: #D1ECF1; color: #0C5460; }
+.status-Processing { background: #E2D9F3; color: #4A2388; }
+.status-Shipped { background: #CFE2FF; color: #084298; }
+.status-Delivered { background: #D1E7DD; color: #0F5132; }
+.status-Cancelled { background: #F8D7DA; color: #842029; }
+
+.btn-emerald {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.btn-emerald:hover {
+  background: linear-gradient(135deg, #146E5E, var(--primary));
+  color: #fff;
+}
+
+.sync-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+@media (max-width: 991.98px) {
+  .admin-shell { flex-direction: column; }
+  .admin-sidebar { width: 100%; padding: 14px; }
+  .admin-nav-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .admin-nav-btn { width: auto; padding: 8px 14px; margin-bottom: 0; font-size: 0.88rem; }
+  .admin-main { padding: 16px; }
+}
+
+
+/* ==========================================================================
+   Accessibility contrast corrections
+   These rules correct low-contrast text/background combinations found in
+   the original storefront and admin styles without changing layout.
+   ========================================================================== */
+
+/* Bootstrap's default warning/info text is too pale on white KPI cards. */
+.admin-main .text-warning,
+.admin-main .kpi-icon.bg-warning-subtle {
+  color: #76551F !important;
+}
+
+.admin-main .text-info,
+.admin-main .kpi-icon.bg-info-subtle {
+  color: #075B70 !important;
+}
+
+/* Keep all active sidebar labels readable on the gold active background. */
+.admin-sidebar .admin-nav-btn.active,
+.admin-sidebar .admin-nav-btn.active:hover,
+.admin-sidebar .admin-nav-btn.active:focus {
+  color: #1A2421;
+}
+
+/* Ensure active button icons inherit the corrected foreground color. */
+.admin-sidebar .admin-nav-btn.active i {
+  color: inherit;
+}
+
+
+/* Readability refinements; no admin logic, dimensions or workflows changed. */
+.admin-main {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.admin-main h1,
+.admin-main h2,
+.admin-main h3,
+.admin-main h4,
+.admin-main h5,
+.admin-main h6,
+.kpi-digital-val,
+.dc-num {
+  color: var(--primary-dark);
+}
+
+/* A light gold active state keeps the dark label readable. */
+.admin-sidebar .admin-nav-btn.active,
+.admin-sidebar .admin-nav-btn.active:hover,
+.admin-sidebar .admin-nav-btn.active:focus {
+  background: linear-gradient(135deg, #EAD39F 0%, #DDBB71 100%);
+  color: #17231F;
+  box-shadow: inset 0 0 0 1px #B68A3F;
+}
+
+.admin-sidebar .admin-nav-btn.active i {
+  color: inherit;
+}
+
+.admin-main .form-control,
+.admin-main .form-select,
+.admin-main .input-group-text {
+  color: #17231F;
+  border-color: #C7D3CD;
+}
+
+.admin-main .form-control::placeholder {
+  color: #66756F;
+  opacity: 1;
+}
+
+.admin-main .form-control:focus,
+.admin-main .form-select:focus {
+  border-color: #0B5145;
+  box-shadow: 0 0 0 0.2rem rgba(11, 81, 69, 0.14);
+}
+
+.admin-main a:not(.btn) {
+  color: #0B5145;
+}
+
+.admin-main a:not(.btn):hover {
+  color: #07352E;
+}
+
+.admin-sidebar a:focus-visible,
+.admin-sidebar button:focus-visible,
+.admin-main a:focus-visible,
+.admin-main button:focus-visible,
+.admin-main input:focus-visible,
+.admin-main select:focus-visible,
+.admin-main textarea:focus-visible {
+  outline: 3px solid #EAD39F;
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+   EXTRACTED ADMIN MARKUP + DYNAMIC VIEW STYLES
+   All admin custom CSS, including generated invoices, is centralized here.
+   ============================================================================ */
+.admin-toast-container {
+  position: fixed;
+  z-index: 1100;
+  top: 20px;
+  right: 20px;
+  width: min(360px, calc(100vw - 40px));
+  min-width: 260px;
+}
+.admin-toast { border-radius: 12px; }
+.admin-login-title,
+.admin-topbar-title,
+.admin-detail-shop-name { color: var(--primary-dark); }
+.admin-primary-value,
+.admin-amount-text,
+.admin-detail-total { color: var(--primary); }
+.admin-modal-header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); }
+.admin-soft-panel { background: var(--ivory); }
+.admin-primary-icon { color: var(--primary); }
+.admin-gold-icon { color: var(--gold-dark); }
+.admin-qty-badge { background: var(--primary); color: #FFFFFF; }
+.admin-status-select { min-width: 140px; }
+.admin-detail-section-title { color: var(--primary); }
+
+/* Invoice/print view: loaded from this same admin.css in the print window. */
+@page invoice { size: A4 portrait; margin: 12mm; }
+body.voucher-print {
+  page: invoice;
+  min-height: auto;
+  margin: 0;
+  padding: 0;
+  background: #FFFFFF !important;
+  color: #1A2421;
+  font-family: 'Hind Siliguri', sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body.voucher-print * { box-sizing: border-box; }
+.voucher-sheet {
+  width: 100%;
+  max-width: 186mm;
+  margin: 0 auto;
+  padding: 22px 26px;
+  border: 1.5px solid #0B5B4D;
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+.voucher-print .v-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #A87522;
+}
+.voucher-print .v-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.voucher-print .v-brand img {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border: 2px solid #A87522;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.voucher-print .v-brand h1 { margin: 0; color: #052D27; font-size: 22px; }
+.voucher-print .v-brand p { margin: 2px 0 0; color: #4A5A55; font-size: 12.5px; }
+.voucher-print .v-invoice-meta { text-align: right; }
+.voucher-print .v-badge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: #0B5B4D;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.voucher-print .v-meta-line { margin: 2px 0; color: #333333; font-size: 12.5px; }
+.voucher-print .v-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.voucher-print .v-box {
+  padding: 12px 14px;
+  border: 1px solid #DFDDD4;
+  border-radius: 8px;
+  background: #FAF8F3;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.voucher-print .v-box-title {
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #E5E0D2;
+  color: #0B5B4D;
+  font-size: 12px;
+  font-weight: 700;
+}
+.voucher-print table { width: 100%; margin-bottom: 16px; border-collapse: collapse; font-size: 13.5px; }
+.voucher-print thead th { padding: 9px 10px; background: #0B5B4D; color: #FFFFFF; font-weight: 600; text-align: left; }
+.voucher-print tbody td { padding: 9px 10px; border-bottom: 1px solid #E4E8E6; vertical-align: middle; }
+.voucher-print .invoice-align-center,
+.voucher-print .invoice-col-index,
+.voucher-print .invoice-col-qty { text-align: center; }
+.voucher-print .invoice-align-right,
+.voucher-print .invoice-col-price,
+.voucher-print .invoice-col-total { text-align: right; }
+.voucher-print .invoice-col-index { width: 42px; }
+.voucher-print .invoice-col-qty { width: 70px; }
+.voucher-print .invoice-col-price { width: 100px; }
+.voucher-print .invoice-col-total { width: 110px; }
+.voucher-print .invoice-product-name { color: #1A2421; font-weight: 600; }
+.voucher-print .invoice-product-meta { color: #5A6B66; font-size: 12px; }
+.voucher-print .invoice-qty { font-weight: 600; }
+.voucher-print .invoice-strong { font-weight: 700; }
+.voucher-print .v-totals { width: 280px; max-width: 100%; margin-left: auto; font-size: 13.5px; }
+.voucher-print .v-total-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 8px; border-bottom: 1px dashed #DCE2DF; }
+.voucher-print .v-total-grand {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 9px 10px;
+  border: 1px solid #0B5B4D;
+  border-radius: 6px;
+  background: #E9F3F0;
+  color: #052D27;
+  font-size: 16px;
+  font-weight: 700;
+}
+.voucher-print .v-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 34px;
+  padding-top: 14px;
+  border-top: 1px solid #E4E8E6;
+  color: #555555;
+  font-size: 12px;
+}
+.voucher-print .v-sign-line { width: 160px; flex: 0 0 160px; padding-top: 5px; border-top: 1px solid #333333; color: #1A2421; font-weight: 600; text-align: center; }
+@media print {
+  body.voucher-print { background: #FFFFFF !important; }
+  .voucher-sheet { max-width: none; border-radius: 0; }
+}
+@media (max-width: 640px) {
+  .admin-toast-container { top: 12px; right: 12px; width: calc(100vw - 24px); min-width: 0; }
+  .voucher-print .v-header,
+  .voucher-print .v-footer { align-items: flex-start; flex-direction: column; }
+  .voucher-print .v-invoice-meta { text-align: left; }
+  .voucher-print .v-info-grid { grid-template-columns: 1fr; }
+}
+
