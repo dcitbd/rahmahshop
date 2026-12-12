@@ -978,9 +978,14 @@ textarea:focus-visible {
 .order-success-reference { border: 1px dashed #A87522; background: #FBF7ED; color: var(--ink); }
 .success-order-id { color: var(--primary-deep); overflow-wrap: anywhere; }
 
-/* Scroll reveal */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+/* Content visibility safety: never hide page content when the reveal observer is delayed or unavailable. */
+.reveal,
+.reveal.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
 
 /* Public 404 page */
 .not-found-page { background: linear-gradient(135deg, #F5F8F5, #E8F0EA); color: var(--ink); }
